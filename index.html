@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Satvik's Stays</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"> -->
+  <link rel="stylesheet" href="./css/flatpickr.min.css" />
+
+  <!-- Bootstrap 5 CSS -->
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" /> -->
+  <link href="./css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Custom Style  -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/mediaquery.css" />
+
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar navbar-expand-lg border-md-bottom">
+      <div class="container">
+        <span class="navbar-brand fs-6">
+          <img src="img/icon/logo.svg" alt="Satvik Logo" /> Satvik's
+          Stays</span>
+        <div class="ms-auto d-none d-md-flex gap-4 align-items-center">
+          <a href="#" aria-label="Instagram">
+            <img src="./img/icon/instagram.svg" alt="Instagram" width="20" height="20" />
+          </a>
+          <a href="#" aria-label="Facebook">
+            <img src="./img/icon/facebook.svg" alt="Facebook" width="20" height="20" />
+          </a>
+        </div>
+        <div class="d-flex flex-column align-items-center ps-3 d-none d-md-flex">
+          <a href="tel:+919988776655" class="small" aria-label="Call +91 9988776655">+91 9988776655</a>
+          <a href="mailto:info@email.com" class="small" aria-label="Email info@email.com">info@email.com</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hotels">
+    <!-- Filters Desktop  -->
+    <section class="my-5 d-none d-md-block">
+      <hr class="position-absolute start-0 w-100" style="top: 8rem" />
+      <div class="container">
+        <div class="d-flex justify-content-between">
+          <div class="card shadow-sm rounded-pill">
+            <div class="card-body p-2 relative">
+              <form class="d-flex align-items-center inter-regular">
+
+                <div class="pe-3 ps-4">
+                  <label for="location" class="form-label small mb-0">Location</label>
+                  <input type="text" class="form-control ps-0 pt-0 border-0" id="location"
+                    placeholder="Search destinations" />
+
+                  <!-- Location Dropdown Filter UI -->
+                  <div class="d-none card location-dropdown shadow-lg border-0 rounded-4"
+                    style="width: 410px; max-width: 100%;">
+                    <div class="card-body px-4 pt-4 pb-4">
+                      <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h4 class="mb-0 inter-regular">Location</h4>
+                        <button type="button" class="location-dropdown-class btn-close float-end"
+                          aria-label="Close"></button>
+                      </div>
+
+                      <!-- Search Input -->
+                      <div class="input-group mb-3 border rounded-4 px-2 py-1">
+                        <span class="input-group-text bg-transparent border-0 ps-0"><i
+                            class="fa fa-search text-secondary"></i></span>
+                        <input type="text" class="py-3 px-1 form-control border-0 bg-transparent"
+                          placeholder="Select Location" style="box-shadow:none;">
+                        <button class="btn border-0 bg-transparent p-0" type="button"><i
+                            class="fa fa-times text-secondary"></i></button>
+                      </div>
+                      <!-- List -->
+                      <div class="list-group list-group-flush">
+                        <button
+                          class="list-group-item d-flex align-items-center gap-3 rounded-3 mb-2 location-option focus-visible">
+                          <span class="fs-3 text-secondary"><i class="fa fa-map-marker-alt"></i></span>
+                          <input type="text" class="form-control-plaintext fs-5 flex-grow-1 border-0 p-1 px-2"
+                            value="Mahabaleshwar" readonly style="background:transparent;">
+                        </button>
+
+                        <button class="list-group-item d-flex align-items-center gap-3 rounded-3 mb-2 location-option">
+                          <span class="fs-3 text-secondary"><i class="fa fa-map-marker-alt"></i></span>
+                          <input type="text" class="form-control-plaintext fs-5 flex-grow-1 border-0 p-1 px-2"
+                            value="Lonavala" readonly style="background:transparent;">
+                          <!-- <span class="fs-5">Lonavala</span> -->
+                        </button>
+
+                        <button class="list-group-item d-flex align-items-center gap-3 rounded-3 mb-2 location-option">
+                          <span class="fs-3 text-secondary"><i class="fa fa-map-marker-alt"></i></span>
+                          <input type="text" class="form-control-plaintext fs-5 flex-grow-1 border-0 p-1 px-2"
+                            value="Wada, Palghar" readonly style="background:transparent;">
+                          <!-- <span class="fs-5">Wada, Palghar</span> -->
+                        </button>
+
+                        <button class="list-group-item d-flex align-items-center gap-3 rounded-3 mb-2 location-option">
+                          <span class="fs-3 text-secondary"><i class="fa fa-map-marker-alt"></i></span>
+                          <input type="text" class="form-control-plaintext fs-5 flex-grow-1 border-0 p-1 px-2"
+                            value="Dahanu, Palghar" readonly style="background:transparent;">
+                          <!-- <span class="fs-5">Dahanu, Palghar</span> -->
+                        </button>
+
+                        <button class="list-group-item d-flex align-items-center gap-3 rounded-3 mb-2 location-option">
+                          <span class="fs-3 text-secondary"><i class="fa fa-map-marker-alt"></i></span>
+                          <input type="text" class="form-control-plaintext fs-5 flex-grow-1 border-0 p-1 px-2"
+                            value="Jaipur, Rajasthan" readonly style="background:transparent;">
+                          <!-- <span class="fs-5">Jaipur, Rajasthan</span> -->
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="border-start ps-3 pe-3">
+                  <label for="checkin" class="form-label small mb-0">Check in</label>
+                  <input type="text" class="form-control ps-0 pt-0 border-0" id="checkin" placeholder="Add dates"
+                    autocomplete="off" readonly />
+                </div>
+                <div class="border-start ps-3 pe-3">
+                  <label for="checkout" class="form-label small mb-0">Check out</label>
+                  <input type="text" class="form-control ps-0 pt-0 border-0" id="checkout" placeholder="Add dates"
+                    autocomplete="off" readonly />
+                </div>
+
+                <div class="border-start ps-3 pe-3 guests">
+                  <label for="guests" class="form-label small mb-0">Guests</label>
+                  <input type="text" class="form-control ps-0 pt-0 border-0" id="guests" placeholder="Select" />
+
+
+                  <div class="d-none shadow-lg border-0 rounded-4 guests-dropdown"
+                    style="width: 420px; max-width: 100%;">
+                    <div class="card-body px-4 pt-4 pb-4">
+                      <!-- Adults -->
+                      <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                          <div class="fs-5 mb-0">Adults</div>
+                          <div class="text-secondary fs-6">Age 12 and above</div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                          <button class="btn btn-outline-secondary guests-btn" type="button" id="adultsMinus">-</button>
+                          <span class="fs-4 px-1" id="adultsCount">2</span>
+                          <button class="btn btn-outline-secondary guests-btn" type="button" id="adultsPlus">+</button>
+                        </div>
+                      </div>
+                      <hr />
+                      <!-- Children -->
+                      <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                          <div class="fs-5 mb-0">Children</div>
+                          <div class="text-secondary fs-6">Ages 5–12</div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                          <button class="btn btn-outline-secondary guests-btn" type="button"
+                            id="childrenMinus">-</button>
+                          <span class="fs-4 px-1" id="childrenCount">0</span>
+                          <button class="btn btn-outline-secondary guests-btn" type="button"
+                            id="childrenPlus">+</button>
+                        </div>
+                      </div>
+                      <hr />
+                      <!-- Pets Switch -->
+                      <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="fs-5">Travelling with pets</span>
+                        <div>
+                          <input type="checkbox" id="petsSwitch" class="form-check-input" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="ps-3">
+                  <button type="submit" class="border-0 bg-transparent">
+                    <img src="./img/icon/magnifying-glass.svg" alt="Search" class="" />
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="ms-3">
+            <button class="btn btn-light border rounded-pill bg-white h-100 py-3 px-4 shadow-sm position-relative"
+              style="z-index: 2" data-bs-toggle="modal" data-bs-target="#filterModal">
+              <!-- <img src="img/icon/filters.svg" alt="Filters" class="me-2"> -->
+              <i class="fa-solid fa-filter"></i>
+              Filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters Mobile  -->
+    <section class="mobile-filters border-bottom d-block d-md-none pb-4">
+      <div class="d-flex justify-content-between align-items-center px-2">
+        <a href="#"><img src="./img/icon/prev-arrow.svg" alt="Back Icon" /></a>
+
+        <div class="filters">
+          <div class="location"><span>Location</span></div>
+          <div class="wrapper">
+            <div class="location"><span>Select date</span></div>
+            <div class="location"><span>Add guests</span></div>
+          </div>
+        </div>
+
+        <a href="#"><img src="./img/icon/filter-icon.svg" alt="Filter Icon" data-bs-toggle="modal" data-bs-target="#filterModalLabelMobile"/></a>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="d-flex item-center justify-content-between mb-3 mt-4 mt-md-0">
+          <div>
+            <span class="lighttext d-block d-md-static fs-6 fs-md-5 pe-2">Showing 10 properties </span>
+            <span class="lighttext fs-7 fs-md-6 text-decoration-underline">Clear filter</span>
+          </div>
+          <div>
+            <button type="button" class="px-3 py-1 rounded-pill border border-secondary bg-dark text-white fs-6"><i
+                class="fa-solid fa-location-dot"></i> Map</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="property-card col-md-3">
+            <a href="./property-details.html">
+              <div class="property-card shadow-sm border-0 rounded-4 overflow-hidden">
+                <!-- Image section -->
+                <div class="position-relative">
+                  <img src="./img/p1s2img1.png" class="card-img-top" alt="Heritage Villa">
+                  <span class="verified-badge">
+                    <i class="fa-solid fa-user-check"></i> Verified
+                  </span>
+                </div>
+
+                <!-- Card body -->
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <p class="text-muted mb-0 small">Private villa in calangute</p>
+                    <div class="d-flex align-items-center">
+                      <i class="fa-solid fa-star small-text me-2" style="color: #ff9500;"></i>
+                      <span class="inter-regular small-text">4.8</span>
+                      <small class="inter-regular small-text ms-1">(127)</small>
+                    </div>
+                  </div>
+
+                  <h5 class="fs-5 mb-2">Heritage Villa</h5>
+
+                  <div class="d-flex flex-wrap gap-2 text-muted small mb-3">
+                    <span class="small-text d-flex align-items-center gap-2 text-nowrap"><img src="./img/icon/group.svg"
+                        alt="group icon" class="info-icon" /> 22–20 guests</span>
+                    <span class="small-text align-items-center gap-2 text-nowrap"><img src="./img/icon/bed.svg"
+                        alt="group icon " class="info-icon" /> 32 bed</span>
+                    <span class="small-text d-flex align-items-center gap-2 text-nowrap"> <img src="./img/icon/bath.svg"
+                        alt="group icon" class="info-icon" /> 23 bath</span>
+                  </div>
+
+                  <div class="d-flex justify-content-between align-items-center">
+                    <p class="inter-regular fs-5 mb-0">₹8,500 <small class="inter-light text-muted fs-6">(1
+                        night)</small></p>
+                    <a href="#" class="darkyellow btn btn-link small-text inter-regular text-decoration-none">
+                      View & Call <img src="./img/icon/phone.svg" alt="phone call" /></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="property-card col-md-3">
+            <div class="property-card shadow-sm border-0 rounded-4 overflow-hidden">
+              <!-- Image section -->
+              <div class="position-relative">
+                <img src="./img/p1s2img1.png" class="card-img-top" alt="Heritage Villa">
+                <span class="verified-badge">
+                  <i class="fa-solid fa-user-check"></i> Verified
+                </span>
+              </div>
+
+              <!-- Card body -->
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <p class="text-muted mb-0 small">Private villa in calangute</p>
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-star small-text me-2" style="color: #ff9500;"></i>
+                    <span class="inter-regular small-text">4.8</span>
+                    <small class="inter-regular small-text ms-1">(127)</small>
+                  </div>
+                </div>
+
+                <h5 class="fs-5 mb-2">Heritage Villa</h5>
+
+                <div class="d-flex flex-wrap gap-2 text-muted small mb-3">
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"><img src="./img/icon/group.svg"
+                      alt="group icon" class="info-icon" /> 22–20 guests</span>
+                  <span class="small-text align-items-center gap-2 text-nowrap"><img src="./img/icon/bed.svg"
+                      alt="group icon " class="info-icon" /> 32 bed</span>
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"> <img src="./img/icon/bath.svg"
+                      alt="group icon" class="info-icon" /> 23 bath</span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="inter-regular fs-5 mb-0">₹8,500 <small class="inter-light text-muted fs-6">(1 night)</small>
+                  </p>
+                  <a href="#" class="darkyellow btn btn-link small-text inter-regular text-decoration-none">
+                    View & Call <img src="./img/icon/phone.svg" alt="phone call" /></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="property-card col-md-3">
+            <div class="property-card shadow-sm border-0 rounded-4 overflow-hidden">
+              <!-- Image section -->
+              <div class="position-relative">
+                <img src="./img/p1s2img1.png" class="card-img-top" alt="Heritage Villa">
+                <span class="verified-badge">
+                  <i class="fa-solid fa-user-check"></i> Verified
+                </span>
+              </div>
+
+              <!-- Card body -->
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <p class="text-muted mb-0 small">Private villa in calangute</p>
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-star small-text me-2" style="color: #ff9500;"></i>
+                    <span class="inter-regular small-text">4.8</span>
+                    <small class="inter-regular small-text ms-1">(127)</small>
+                  </div>
+                </div>
+
+                <h5 class="fs-5 mb-2">Heritage Villa</h5>
+
+                <div class="d-flex flex-wrap gap-2 text-muted small mb-3">
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"><img src="./img/icon/group.svg"
+                      alt="group icon" class="info-icon" /> 22–20 guests</span>
+                  <span class="small-text align-items-center gap-2 text-nowrap"><img src="./img/icon/bed.svg"
+                      alt="group icon " class="info-icon" /> 32 bed</span>
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"> <img src="./img/icon/bath.svg"
+                      alt="group icon" class="info-icon" /> 23 bath</span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="inter-regular fs-5 mb-0">₹8,500 <small class="inter-light text-muted fs-6">(1 night)</small>
+                  </p>
+                  <a href="#" class="darkyellow btn btn-link small-text inter-regular text-decoration-none">
+                    View & Call <img src="./img/icon/phone.svg" alt="phone call" /></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="property-card col-md-3">
+            <div class="property-card shadow-sm border-0 rounded-4 overflow-hidden">
+              <!-- Image section -->
+              <div class="position-relative">
+                <img src="./img/p1s2img1.png" class="card-img-top" alt="Heritage Villa">
+                <span class="verified-badge">
+                  <i class="fa-solid fa-user-check"></i> Verified
+                </span>
+              </div>
+
+              <!-- Card body -->
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <p class="text-muted mb-0 small">Private villa in calangute</p>
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-star small-text me-2" style="color: #ff9500;"></i>
+                    <span class="inter-regular small-text">4.8</span>
+                    <small class="inter-regular small-text ms-1">(127)</small>
+                  </div>
+                </div>
+
+                <h5 class="fs-5 mb-2">Heritage Villa</h5>
+
+                <div class="d-flex flex-wrap gap-2 text-muted small mb-3">
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"><img src="./img/icon/group.svg"
+                      alt="group icon" class="info-icon" /> 22–20 guests</span>
+                  <span class="small-text align-items-center gap-2 text-nowrap"><img src="./img/icon/bed.svg"
+                      alt="group icon " class="info-icon" /> 32 bed</span>
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"> <img src="./img/icon/bath.svg"
+                      alt="group icon" class="info-icon" /> 23 bath</span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="inter-regular fs-5 mb-0">₹8,500 <small class="inter-light text-muted fs-6">(1 night)</small>
+                  </p>
+                  <a href="#" class="darkyellow btn btn-link small-text inter-regular text-decoration-none">
+                    View & Call <img src="./img/icon/phone.svg" alt="phone call" /></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="property-card col-md-3">
+            <div class="property-card shadow-sm border-0 rounded-4 overflow-hidden">
+              <!-- Image section -->
+              <div class="position-relative">
+                <img src="./img/p1s2img1.png" class="card-img-top" alt="Heritage Villa">
+                <span class="verified-badge">
+                  <i class="fa-solid fa-user-check"></i> Verified
+                </span>
+              </div>
+
+              <!-- Card body -->
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <p class="text-muted mb-0 small">Private villa in calangute</p>
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-star small-text me-2" style="color: #ff9500;"></i>
+                    <span class="inter-regular small-text">4.8</span>
+                    <small class="inter-regular small-text ms-1">(127)</small>
+                  </div>
+                </div>
+
+                <h5 class="fs-5 mb-2">Heritage Villa</h5>
+
+                <div class="d-flex flex-wrap gap-2 text-muted small mb-3">
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"><img src="./img/icon/group.svg"
+                      alt="group icon" class="info-icon" /> 22–20 guests</span>
+                  <span class="small-text align-items-center gap-2 text-nowrap"><img src="./img/icon/bed.svg"
+                      alt="group icon " class="info-icon" /> 32 bed</span>
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"> <img src="./img/icon/bath.svg"
+                      alt="group icon" class="info-icon" /> 23 bath</span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="inter-regular fs-5 mb-0">₹8,500 <small class="inter-light text-muted fs-6">(1 night)</small>
+                  </p>
+                  <a href="#" class="darkyellow btn btn-link small-text inter-regular text-decoration-none">
+                    View & Call <img src="./img/icon/phone.svg" alt="phone call" /></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="property-card col-md-3">
+            <div class="property-card shadow-sm border-0 rounded-4 overflow-hidden">
+              <!-- Image section -->
+              <div class="position-relative">
+                <img src="./img/p1s2img1.png" class="card-img-top" alt="Heritage Villa">
+                <span class="verified-badge">
+                  <i class="fa-solid fa-user-check"></i> Verified
+                </span>
+              </div>
+
+              <!-- Card body -->
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <p class="text-muted mb-0 small">Private villa in calangute</p>
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-star small-text me-2" style="color: #ff9500;"></i>
+                    <span class="inter-regular small-text">4.8</span>
+                    <small class="inter-regular small-text ms-1">(127)</small>
+                  </div>
+                </div>
+
+                <h5 class="fs-5 mb-2">Heritage Villa</h5>
+
+                <div class="d-flex flex-wrap gap-2 text-muted small mb-3">
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"><img src="./img/icon/group.svg"
+                      alt="group icon" class="info-icon" /> 22–20 guests</span>
+                  <span class="small-text align-items-center gap-2 text-nowrap"><img src="./img/icon/bed.svg"
+                      alt="group icon " class="info-icon" /> 32 bed</span>
+                  <span class="small-text d-flex align-items-center gap-2 text-nowrap"> <img src="./img/icon/bath.svg"
+                      alt="group icon" class="info-icon" /> 23 bath</span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="inter-regular fs-5 mb-0">₹8,500 <small class="inter-light text-muted fs-6">(1 night)</small>
+                  </p>
+                  <a href="#" class="darkyellow btn btn-link small-text inter-regular text-decoration-none">
+                    View & Call <img src="./img/icon/phone.svg" alt="phone call" /></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center"><button class="sidebar-btn w-6 mb-2">Load More Properties</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-light py-4 mt-5">
+    <div class="container small">
+      <div class="text-muted row">
+        <div class="col-md-6">
+          Hosted by Navin<br />
+          Privacy Policy<br />
+          Terms & Conditions<br />
+          Disclaimer
+        </div>
+        <div class="col-md-6 text-end">
+          doorloom<br />
+          Your trusted platform for vacation rental management.<br />
+          Be THE GREAT HOST!<br />
+          Get Started
+        </div>
+      </div>
+      <div class="text-end text-muted small mt-3">
+        &copy; 2024 doorloom. All rights reserved
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Filter Fullscreen Modal Desktop -->
+  <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content rounded-4 border-primary border-2" style="max-width:750px; margin:16px auto;">
+        <div class="modal-body py-4 px-5">
+          <!-- Header -->
+          <div class="d-flex justify-content-center align-items-center mb-2">
+            <h3 class="mb-0">Filter Your Search</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <!-- Price Range -->
+          <div class="mt-4 mb-0">
+            <label class="title mb-2 primarycolor">Price Range</label>
+            <div class="d-flex flex-column">
+              <input type="range" min="0" max="5000" value="2500" id="priceRange">
+              <div class="d-flex justify-content-between text-secondary small">
+                <span>&#8377;0</span>
+                <span class="" id="priceValue">&#8377;2500</span>
+                <!-- <span>&#8377;5000</span> -->
+              </div>
+            </div>
+          </div>
+          <!-- Property Type -->
+          <div class="mt-4">
+            <label class="title mb-2 primarycolor">Property Type</label>
+            <div class="d-flex gap-5 ps-4">
+              <div class="form-check radio-circle">
+                <input class="form-check-input" type="radio" name="propertyType" id="type1" checked>
+                <label class="form-check-label cursor-pointer" for="type1">Villa</label>
+              </div>
+              <div class="form-check radio-circle">
+                <input class="form-check-input" type="radio" name="propertyType" id="type2">
+                <label class="form-check-label cursor-pointer" for="type2">Apartment</label>
+              </div>
+              <div class="form-check radio-circle">
+                <input class="form-check-input" type="radio" name="propertyType" id="type3">
+                <label class="form-check-label cursor-pointer" for="type3">Home Stay</label>
+              </div>
+            </div>
+          </div>
+          <!-- Number of Rooms -->
+          <div class=" d-flex align-items-center justify-content-between mt-4">
+            <label class="title primarycolor">Number of Rooms</label>
+            <div class="d-flex align-items-center gap-3">
+              <button type="button" class="btn btn-outline-secondary btn-circle fw-bold" id="minusRooms">–</button>
+              <span class="fs-5 px-0" id="roomCount">4</span>
+              <button type="button" class="btn btn-outline-secondary btn-circle fw-bold" id="plusRooms">+</button>
+            </div>
+          </div>
+          <!-- Popular Category -->
+          <div class="mt-4">
+            <label class="title mb-2">Popular Category</label>
+            <div class="d-flex flex-wrap gap-5 ps-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="pool" checked>
+                <label class="form-check-label" for="pool">Pool</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="pureveg" checked>
+                <label class="form-check-label" for="pureveg">Pure Veg</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="pet">
+                <label class="form-check-label" for="pet">Pet Friendly</label>
+              </div>
+            </div>
+          </div>
+          <!-- Amenities -->
+          <div class="mt-4">
+            <label class="title mb-2">Amenities</label>
+            <div class="row g-4 ps-4">
+              <div class="col-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="amen1">
+                  <label class="form-check-label" for="amen1">Refrigerator</label>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="amen2">
+                  <label class="form-check-label" for="amen2">TV</label>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="amen3">
+                  <label class="form-check-label" for="amen3">TV</label>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="amen4" checked>
+                  <label class="form-check-label" for="amen4">RO Purifier</label>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="amen5" checked>
+                  <label class="form-check-label" for="amen5">WiFi</label>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="amen6" checked>
+                  <label class="form-check-label" for="amen6">WiFi</label>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="amen7" checked>
+                  <label class="form-check-label" for="amen7">AC</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Sticky Footer Buttons -->
+        <div class="modal-footer justify-content-between px-5 py-4 bg-white"
+          style="border-bottom-right-radius: 1.2rem; border-bottom-left-radius: 1.2rem;">
+          <button type="button" class="btn btn-outline-secondary rounded-3 px-5 py-2 fs-5"
+            data-bs-dismiss="modal">Clear</button>
+          <button type="button" class="btn btn-dark rounded-3 px-5 py-2 fs-5">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Filter Fullscreen Modal Mobile -->
+  <div class="modal" tabindex="-1" id="filterModalLabelMobile" aria-labelledby="filterModalLabelMobile">
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="d-flex justify-content-between w-100 align-items-center mb-2">
+           <span data-bs-dismiss="modal"><img src="./img/icon/prev-arrow.svg" alt="preview icon" /></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <p>Modal body text goes here.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Jquery -->
+  <!-- <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> -->
+  <script src="./js/jquery-3.7.1.min.js"></script>
+
+  <!-- <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script> -->
+  <script src="./js/flatpickr.js"></script>
+  <!-- Bootstrap 5 JS -->
+  <script src="./js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    flatpickr("#checkin", {
+      mode: "range",
+      dateFormat: "d M Y",
+      minDate: "today",
+      showMonths: 1,
+      prevArrow: "<b>&#8592;</b>",
+      nextArrow: "<b>&#8594;</b>",
+      onChange: function (selectedDates, dateStr, instance) {
+        if (selectedDates.length === 2) {
+          // Fill both inputs with selected dates
+          const checkin = selectedDates[0];
+          const checkout = selectedDates[1];
+          document.getElementById('checkin').value = instance.formatDate(checkin, "d M Y");
+          document.getElementById('checkout').value = instance.formatDate(checkout, "d M Y");
+        } else if (selectedDates.length === 1) {
+          document.getElementById('checkin').value = instance.formatDate(selectedDates[0], "d M Y");
+          document.getElementById('checkout').value = "";
+        } else {
+          document.getElementById('checkin').value = "";
+          document.getElementById('checkout').value = "";
+        }
+      },
+    });
+
+    // Optionally: Make 'checkout' input also trigger the same calendar
+    document.getElementById('checkout').addEventListener('focus', function () {
+      document.getElementById('checkin')._flatpickr.open();
+    });
+  </script>
+
+  <script>
+    $(function () {
+      // Adults
+      $('#adultsMinus').click(function () {
+        let count = parseInt($('#adultsCount').text());
+        if (count > 1) $('#adultsCount').text(count - 1);
+      });
+      $('#adultsPlus').click(function () {
+        let count = parseInt($('#adultsCount').text());
+        $('#adultsCount').text(count + 1);
+      });
+      // Children
+      $('#childrenMinus').click(function () {
+        let count = parseInt($('#childrenCount').text());
+        if (count > 0) $('#childrenCount').text(count - 1);
+      });
+      $('#childrenPlus').click(function () {
+        let count = parseInt($('#childrenCount').text());
+        $('#childrenCount').text(count + 1);
+      });
+    });
+  </script>
+
+  <script>
+    // Update price indicator
+    document.getElementById('priceRange').addEventListener('input', function () {
+      document.getElementById('priceValue').textContent = '₹' + this.value;
+    });
+
+    // Room increment/decrement logic
+    let roomCount = 4;
+    const minRooms = 1, maxRooms = 20;
+    document.getElementById('minusRooms').onclick = function () {
+      if (roomCount > minRooms) roomCount--;
+      document.getElementById('roomCount').textContent = roomCount;
+    };
+    document.getElementById('plusRooms').onclick = function () {
+      if (roomCount < maxRooms) roomCount++;
+      document.getElementById('roomCount').textContent = roomCount;
+    };
+
+  </script>
+
+  <script>
+    $(document).ready(function () {
+      // Open dropdown
+      $('#location').click(function () {
+        $('.location-dropdown')
+          .removeClass('d-none')
+          .addClass('d-block');
+      });
+
+      // Close dropdown (X button or option click)
+      $('.location-dropdown-class, .location-option').click(function () {
+        $('.location-dropdown')
+          .removeClass('d-block')
+          .addClass('d-none');
+      });
+
+
+      // Open dropdown on input click
+      $('#guests').click(function () {
+        $(this).siblings('div')
+          .removeClass('d-none')
+          .addClass('d-block');
+      });
+
+      // Close when clicking outside
+      $(document).click(function (e) {
+        if (!$(e.target).closest('.guests').length) {
+          $('.guests > div')
+            .removeClass('d-block')
+            .addClass('d-none');
+        }
+      });
+    });
+  </script>
+
+
+  <!-- Filter Popup Price Range  -->
+  <script>
+    const slider = document.getElementById("priceRange");
+    const updateSlider = () => {
+      const value = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+      slider.style.background = `linear-gradient(to right, #ffcc00 ${value}%, #e9ecef ${value}%)`;
+    };
+    slider.addEventListener("input", updateSlider);
+    updateSlider();
+  </script>
+
+</body>
+
+</html>
